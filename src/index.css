@@ -1,0 +1,93 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+:root {
+  /* Light theme variables */
+  --text-primary: #000000;
+  --text-secondary: #0f172a;
+  --text-muted: #94a3b8;
+  --text-light: #cbd5e1;
+  --text-white: #f8fafc;
+
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-dark: #020817;
+  --bg-overlay: #0000004c;
+  --bg-surface: #1e293b;
+  --bg-surface-transparent: #1e293b7f;
+  --bg-overlay-dark: #02081799;
+  --bg-neutral-light: #f0f0f0;
+  --bg-neutral: #d9d9d9;
+
+  --border-primary: #1e293b;
+  --border-secondary: #e2e8f0;
+
+  --header-bg: #02081799;
+  --link-bg: #020817;
+  --link-border: #1e293b;
+  --button-bg-primary: #1e293b;
+  --button-bg-secondary: #d9d9d9;
+  --button-bg-light: #f8fafc;
+  --iconbutton-border: #1e293b;
+  --iconbutton-bg: #020817;
+
+  --line-bg: #1e293b;
+
+  --gradient-primary: linear-gradient(90deg, #2dd4bf 0%, #8b5cf6 100%);
+  --gradient-card: linear-gradient(135deg, #10b9817f 0%, #7c3aed 100%);
+
+  --shadow-sm: 0px 1px 2px #0000000c;
+  --shadow-md: 0px 4px 8px #888888ff;
+  --shadow-lg: 0px 4px 4px #888888ff;
+  --shadow-white: 0px 0px 1px #ffffff;
+  --line-break: hsl(0, 5%, 74%);
+}
+
+.dark {
+  /* Dark theme variables */
+  --text-primary: #f8fafc;
+  --text-secondary: #e2e8f0;
+  --text-muted: black;
+  --text-light: #64748b;
+  --text-white: black;
+
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-dark: #ffffff;
+  --bg-overlay: #ffffff1a;
+  --bg-surface: #334155;
+  --bg-surface-transparent: #3341557f;
+  --bg-overlay-dark: #0f172a99;
+  --bg-neutral-light: #1e293b;
+  --bg-neutral: #475569;
+
+  --border-primary: #475569;
+  --border-secondary: #475569;
+
+  --header-bg: #ffffff;
+  --link-bg: #1e293b;
+  --link-border: #475569;
+  --button-bg-primary: #334155;
+  --button-bg-secondary: #475569;
+  --button-bg-light: #1e293b;
+  --iconbutton-bg: #ffffff;
+
+  --iconbutton-border: #475569;
+  --line-bg: #475569;
+  --line-break: hsl(0, 9%, 2%);
+
+}
