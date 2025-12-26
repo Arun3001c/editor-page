@@ -1,6 +1,26 @@
 import React, { useState, createContext, useContext, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
 import './editor.css';
+import {
+  Undo,
+  Redo,
+  Bold,
+  Italic,
+  Underline,
+  Strikethrough,
+  AlignLeft,
+  AlignCenter,
+  AlignRight,
+  AlignJustify,
+  Save,
+  Download,
+  Search,
+  List,
+  ListOrdered,
+  Palette,
+  Highlighter
+} from "lucide-react";
+
 
 // Theme Context
 const ThemeContext = createContext();
@@ -79,38 +99,59 @@ const Button = ({
 };
 
 // IconButton Component
+// const IconButton = ({
+//   src = "/images/default-icon.svg",
+//   disabled = false,
+//   onClick,
+//   className = '',
+//   alt = "icon",
+//   ...props
+// }) => {
+//   const handleClick = (event) => {
+//     if (disabled) return;
+//     if (typeof onClick === 'function') {
+//       onClick(event);
+//     }
+//   };
+
+//   return (
+//     <button
+//       type="button"
+//       disabled={disabled}
+//       onClick={handleClick}
+//       className={`icon-btn ${className}`}
+//       aria-disabled={disabled}
+//       {...props}
+//     >
+//       <img 
+//         src={src} 
+//         alt={alt}
+//         className="icon-btn-image"
+//       />
+//     </button>
+//   );
+// };
 const IconButton = ({
-  src = "/images/default-icon.svg",
+  children,
   disabled = false,
   onClick,
   className = '',
-  alt = "icon",
   ...props
 }) => {
-  const handleClick = (event) => {
-    if (disabled) return;
-    if (typeof onClick === 'function') {
-      onClick(event);
-    }
-  };
-
   return (
     <button
       type="button"
       disabled={disabled}
-      onClick={handleClick}
+      onClick={onClick}
       className={`icon-btn ${className}`}
       aria-disabled={disabled}
       {...props}
     >
-      <img 
-        src={src} 
-        alt={alt}
-        className="icon-btn-image"
-      />
+      {children}
     </button>
   );
 };
+
 
 // Header Component
 const Header = () => {
@@ -241,126 +282,112 @@ const TextEditorPanel = () => {
             {/* First Row - Main Formatting */}
             <div className="toolbar-row">
               <div className="formatting-tools">
-                <IconButton
-                  src="/images/img_frame.svg"
-                  className="format-btn"
-                />
-                <IconButton
-                  src="/images/img_frame.svg"
-                  className="format-btn"
-                />
-                <div className="divider" />
-                <IconButton
-                  src="/images/img_frame_gray_50.svg"
-                  className="format-btn"
-                />
-                <IconButton
-                  src="/images/img_frame_gray_50_32x32.svg"
-                  className="format-btn"
-                />
-                <IconButton
-                  src="/images/img_frame_32x32.svg"
-                  className="format-btn"
-                />
-                <IconButton
-                  src="/images/img_frame_1.svg"
-                  className="format-btn"
-                />
+             <IconButton className="undo">
+  <Undo size={16} />
+</IconButton>
+
+<IconButton className="redo">
+  <Redo size={16} />
+</IconButton>
+
+<IconButton className="bold">
+  <Bold size={16} />
+</IconButton>
+
+<IconButton className="italic">
+  <Italic size={16} />
+</IconButton>
+
+<IconButton className="underline">
+  <Underline size={16} />
+</IconButton>
+
+<IconButton className="strikethrough">
+  <Strikethrough size={16} />
+</IconButton>
+
               </div>
 
               {/* Font Controls */}
               <div className="font-controls">
-                <img 
-                  src="/images/img_frame_blue_gray_300.svg" 
-                  alt="font icon" 
-                  className="font-icon"
-                />
+                <IconButton className="redo">
+                  <Redo size={16} />
+                </IconButton>
                 <span className="font-label">Font</span>
                 <div className="font-selector">
                   <span className="font-name">{fontFamily}</span>
-                  <img 
-                    src="/images/img_arrow_down.svg" 
-                    alt="dropdown" 
-                    className="dropdown-arrow"
-                  />
+                <IconButton className="redo">
+                    <Redo size={16} />
+                  </IconButton>
                 </div>
-                <Button
+                {/* <Button
                   text={fontSize}
                   size="small"
                   className="font-size-btn"
-                />
+                /> */}
               </div>
             </div>
 
             {/* Second Row - Color and Text Tools */}
             <div className="toolbar-row-second">
               <div className="color-tools">
-                <img 
-                  src="/images/img_frame_blue_gray_300_14x14.svg" 
-                  alt="color" 
-                  className="color-icon"
-                />
+              <IconButton className="redo">
+              <Palette size={16} />
+            </IconButton>
                 <span className="color-label">Color</span>
-                <div className="color-preview" />
+                {/* <div className="color-preview" /> */}
                 <div className="highlight-tools">
-                  <img 
-                    src="/images/img_frame_14x14.svg" 
-                    alt="highlight" 
-                    className="highlight-icon"
-                  />
+                  <IconButton className="redo">
+              <Highlighter size={16} />
+            </IconButton>
                   <span className="highlight-label">Highlight</span>
                 </div>
-                <div className="highlight-preview" />
+                {/* <div className="highlight-preview" /> */}
               </div>
 
               <div className="toolbar-group">
-                <IconButton
-                  src="/images/img_frame_2.svg"
-                  className="tool-btn"
-                />
-                <IconButton
-                  src="/images/img_frame_3.svg"
-                  className="tool-btn"
-                />
+                <IconButton className="redo">
+              <List size={16} />
+            </IconButton>
+            <IconButton className="redo">
+              <ListOrdered size={16} />
+            </IconButton>
               </div>
 
               <div className="toolbar-group">
-                <IconButton
-                  src="/images/img_frame_gray_50_32x32.svg"
-                  className="tool-btn"
-                />
-                <IconButton
-                  src="/images/img_frame_gray_50_32x32.svg"
-                  className="tool-btn"
-                />
-                <IconButton
-                  src="/images/img_frame_gray_50_32x32.svg"
-                  className="tool-btn"
-                />
-                <IconButton
-                  src="/images/img_frame_gray_50_32x32.svg"
-                  className="tool-btn"
-                />
+             <IconButton>
+                  <AlignLeft size={16} />
+                </IconButton>
+
+                <IconButton>
+                  <AlignCenter size={16} />
+                </IconButton>
+
+                <IconButton>
+                  <AlignRight size={16} />
+                </IconButton>
+
+                <IconButton>
+                  <AlignJustify size={16} />
+                </IconButton>
+
               </div>
 
               <div className="toolbar-group">
-                <IconButton
-                  src="/images/img_frame_4.svg"
-                  className="tool-btn"
-                />
-                <IconButton
-                  src="/images/img_group_3.svg"
-                  className="tool-btn"
-                />
-              </div>
-            </div>
+                <IconButton>
+                  <Save size={16} />
+                </IconButton>
 
-            {/* Bottom Row - Status and Stats */}
+                <IconButton>
+                  <Download size={16} />
+                </IconButton>
+              </div>
+{/* Bottom Row - Status and Stats */}
             <div className="toolbar-row-bottom">
-              <IconButton
-                src="/images/img_frame_5.svg"
-                className="stats-btn"
-              />
+            <IconButton>
+                  <Search size={16} />
+                </IconButton>
+
               
               <div className="stats-display">
                 <span>0</span>
@@ -373,11 +400,15 @@ const TextEditorPanel = () => {
                 Saved 9:33:10 PM
               </span>
               
-              <div className="accent-display">
+              {/* <div className="accent-display">
                 <span className="accent-label">Accent</span>
                 <div className="accent-color" />
-              </div>
+              </div> */}
             </div>
+
+            </div>
+
+            
           </div>
 
           {/* Text Editor Area */}

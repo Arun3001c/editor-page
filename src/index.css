@@ -27,8 +27,8 @@ body {
   --bg-secondary: #f8fafc;
   --bg-dark: #020817;
   --bg-overlay: #0000004c;
-  --bg-surface: #1e293b;
-  --bg-surface-transparent: #1e293b7f;
+  --bg-surface: #ffffff;
+  --bg-surface-transparent: #ffffff;
   --bg-overlay-dark: #02081799;
   --bg-neutral-light: #f0f0f0;
   --bg-neutral: #d9d9d9;
@@ -42,8 +42,8 @@ body {
   --button-bg-primary: #1e293b;
   --button-bg-secondary: #d9d9d9;
   --button-bg-light: #f8fafc;
-  --iconbutton-border: #1e293b;
-  --iconbutton-bg: #020817;
+  --iconbutton-border: white;
+  --iconbutton-bg: white;
 
   --line-bg: #1e293b;
 
@@ -59,7 +59,7 @@ body {
 
 .dark {
   /* Dark theme variables */
-  --text-primary: #f8fafc;
+  --text-primary: #64748b;
   --text-secondary: #e2e8f0;
   --text-muted: black;
   --text-light: #64748b;
@@ -68,12 +68,12 @@ body {
   --bg-primary: #0f172a;
   --bg-secondary: #1e293b;
   --bg-dark: #ffffff;
-  --bg-overlay: #ffffff1a;
-  --bg-surface: #334155;
-  --bg-surface-transparent: #3341557f;
+  --bg-overlay: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-transparent: #1e293b;
   --bg-overlay-dark: #0f172a99;
   --bg-neutral-light: #1e293b;
-  --bg-neutral: #475569;
+  --bg-neutral: #d9d9d9;
 
   --border-primary: #475569;
   --border-secondary: #475569;
